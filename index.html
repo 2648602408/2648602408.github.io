@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html data-src-ver="e1022149" lang="zh-CN" data-inspector-id="html:e1022149:0">
+<head data-inspector-id="html:e1022149:1"><base href="./"><script>window.appId="app_17kde6t3rfs";window.userId="";window.tenantId="6061908386";window.csrfToken="";window.appEnv="runtime";window.__teaChannelDomain__="https://mcs-bd.feishu.cn";globalThis.CLIENT_BASE_PATH="/app/app_17kde6t3rfs";globalThis.ENVIRONMENT="online"</script>
+<meta charset="UTF-8" data-inspector-id="html:e1022149:2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-inspector-id="html:e1022149:3">
+<title>星露谷存档转换器 · 把联机存档变成你自己的</title>
+<meta name="description" content="免费的星露谷物语联机存档转换工具：选一位帮工当主角，钱、背包、技能、关系整套跟着你走，房子和家当原样保留。纯本地运行，原档只读。" data-inspector-id="html:e1022149:4">
+<meta name="theme-color" content="#14120C" data-inspector-id="html:e1022149:5">
+<meta property="og:type" content="website" data-inspector-id="html:e1022149:6">
+<meta property="og:title" content="星露谷存档转换器 · 把联机存档交还给你自己" data-inspector-id="html:e1022149:7">
+<meta property="og:description" content="联机玩了两年，进度都在房主手里？选一位帮工当主角，把存档变成你自己的。免费、离线、原档只读。" data-inspector-id="html:e1022149:8">
+<meta property="og:image" content="hero-app.png" data-inspector-id="html:e1022149:9">
+<meta name="twitter:card" content="summary_large_image" data-inspector-id="html:e1022149:10">
+<link rel="icon" href="app.ico" data-inspector-id="html:e1022149:11"><link rel="preload" as="image" href="hero-farm.jpg" data-inspector-id="html:e1022149:12">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "星露谷存档转换器",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "softwareVersion": "3.24",
+  "inLanguage": "zh-CN",
+  "description": "把星露谷物语联机存档转换成「你当主角」的版本：钱、背包、技能、人际关系整套跟着你走，房屋与家当原样保留。纯本地运行，原档只读。",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+}
+</script>
+<style>
+:root{
+  --bg:#14120C; --panel:#191612; --panel2:#1E1A14; --line:#2E2A22; --line-soft:#26221A;
+  --gold:#F5B94E; --gold-hi:#FFD98A; --gold-deep:#B98429;
+  --cool:#7FA6BF; --text:#EDE6D6; --muted:#9A9282; --ok:#7FC97F;
+  --r:12px; --nav:64px;
+  --ease:cubic-bezier(.22,.7,.28,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--text);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;line-height:1.75;overflow-x:hidden}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+a{color:var(--gold-hi);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+h2{font-size:clamp(24px,3.2vw,30px);color:var(--gold-hi);letter-spacing:.03em;margin-bottom:12px;line-height:1.35}
+.kicker{font-size:11.5px;letter-spacing:.34em;color:var(--muted);text-transform:uppercase;font-family:Consolas,"SFMono-Regular",monospace;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.kicker::before{content:"";width:22px;height:1px;background:var(--gold-deep);opacity:.8}
+section{padding:92px 0;position:relative;scroll-margin-top:76px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.center{text-align:center}
+.center .kicker{justify-content:center}
+.lead{color:var(--muted);font-size:15px;max-width:38em;margin-top:6px}
+
+/* ---------- 导航 ---------- */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:70;background:linear-gradient(90deg,var(--gold-deep),var(--gold-hi));box-shadow:0 0 12px rgba(245,185,78,.5)}
+.nav{position:sticky;top:0;z-index:60;background:rgba(20,18,12,.72);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid transparent;transition:background .35s var(--ease),border-color .35s var(--ease)}
+.nav.solid{background:rgba(20,18,12,.94);border-bottom-color:var(--line)}
+.nav .wrap{height:var(--nav);display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-size:14px;letter-spacing:.1em;flex:0 0 auto}
+.brand:hover{text-decoration:none;color:var(--gold-hi)}
+.brand svg{width:26px;height:26px;flex:0 0 auto}
+.brand b{font-weight:600}
+.nav-links{display:flex;gap:22px;margin-left:auto}
+.nav-links a{font-size:13.5px;color:var(--muted);padding:6px 0;position:relative;transition:color .25s}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav-links a:hover{text-decoration:none;color:var(--gold-hi)}
+.nav-links a.active{color:var(--gold-hi)}
+.nav-links a.active::after{transform:scaleX(1)}
+.nav .btn{padding:9px 20px;font-size:13px;border-radius:9px;flex:0 0 auto}
+.menu-btn{display:none;width:38px;height:38px;border:1px solid var(--line);background:var(--panel);border-radius:9px;color:var(--gold);cursor:pointer;align-items:center;justify-content:center;margin-left:auto}
+.menu-btn svg{width:18px;height:18px}
+@media (max-width:860px){
+  .nav-links{position:absolute;top:var(--nav);left:0;right:0;flex-direction:column;gap:0;background:rgba(20,18,12,.98);border-bottom:1px solid var(--line);padding:8px 24px 18px;display:none}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .nav-links a::after{display:none}
+  .menu-btn{display:flex}
+  .nav .btn{display:none}
+}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;padding:84px 0 92px;border-bottom:1px solid var(--line)}
+.hexbg{position:absolute;inset:0;width:100%;height:100%;opacity:.11;pointer-events:none;mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 30%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 30%,transparent 78%)}
+.hero-glow{position:absolute;width:640px;height:640px;right:-140px;top:-180px;background:radial-gradient(circle,rgba(245,185,78,.16),transparent 66%);pointer-events:none;filter:blur(10px)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero-copy h1{font-size:clamp(32px,4.6vw,50px);line-height:1.2;letter-spacing:.015em;margin:16px 0 20px;font-weight:700}
+.hero-copy h1 em{font-style:normal;color:var(--gold);position:relative;white-space:nowrap}
+.hero-copy h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.28em;background:rgba(245,185,78,.16);border-radius:2px;z-index:-1}
+.lede{color:var(--muted);font-size:16px;max-width:30em;margin-bottom:26px}
+.badges{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:32px}
+.badge{font-size:12.5px;color:var(--gold-deep);border:1px solid var(--line);border-radius:999px;padding:5px 13px;background:var(--panel);display:inline-flex;align-items:center;gap:6px}
+.badge::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ok);opacity:.85}
+.cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;border-radius:10px;font-size:15px;letter-spacing:.05em;cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:#1B160C;font-weight:600;transition:transform .2s var(--ease),background .2s,box-shadow .3s}
+.btn:hover{text-decoration:none;background:var(--gold-hi);transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(245,185,78,.7)}
+.btn.ghost{background:transparent;color:var(--gold-hi);font-weight:500}
+.btn.ghost:hover{border-color:var(--gold-hi);box-shadow:none;background:rgba(245,185,78,.06)}
+.btn.git{background:#fff;border-color:#fff;color:#16130D;font-weight:600;letter-spacing:.02em}
+.btn.git svg{flex:0 0 auto}
+.btn.git:hover{background:#EFEAE0;border-color:#EFEAE0;box-shadow:0 12px 26px -14px rgba(255,255,255,.45)}
+.ver{font-family:Consolas,monospace;font-size:12px;color:var(--muted)}
+.ver b{color:var(--gold-deep);font-weight:500}
+.cta-hint{margin-top:14px;max-width:520px;font-size:12.5px;line-height:1.9;color:#8B8375}
+.cta-hint b{color:var(--gold-hi);font-weight:600}
+.ver-line{margin-top:10px;font-family:Consolas,monospace;font-size:12px;color:var(--muted)}
+.ver-line b{color:var(--gold-deep);font-weight:500}
+#dlcount{display:block;margin-top:16px;font-size:12.5px;color:var(--gold-deep);font-family:Consolas,monospace;letter-spacing:.02em}
+
+/* hero 视觉 */
+.hero-art{position:relative}
+.art-card{position:relative;border:1px solid #3A3428;border-radius:16px;padding:9px;background:linear-gradient(170deg,#221D16,#171410);box-shadow:0 40px 80px -40px #000,inset 0 1px 0 rgba(255,217,138,.08)}
+.art-card .frame{position:relative;border-radius:10px;overflow:hidden;background:#1E1A14}
+.art-card img{display:block;width:100%;height:auto;aspect-ratio:1200/689;object-fit:cover}
+.art-card .frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);opacity:.5;mix-blend-mode:multiply}
+.art-cap{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 6px 4px;font-size:12px;color:var(--muted);font-family:Consolas,monospace;letter-spacing:.02em}
+.art-cap .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-right:7px;vertical-align:1px}
+.art-cap .who{color:var(--gold);white-space:nowrap}
+.art-cap .who b{color:var(--gold-deep);font-weight:400;margin:0 3px}
+@media (max-width:900px){
+  .hero{padding:52px 0 68px}
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
+  .hero-art{order:2;max-width:520px;margin:0 auto}
+}
+@media (prefers-reduced-motion:no-preference){
+  .js .hero-copy > *{animation:rise .85s var(--ease) both}
+  .js .hero-copy > *:nth-child(1){animation-delay:.05s}
+  .js .hero-copy > *:nth-child(2){animation-delay:.13s}
+  .js .hero-copy > *:nth-child(3){animation-delay:.21s}
+  .js .hero-copy > *:nth-child(4){animation-delay:.29s}
+  .js .hero-copy > *:nth-child(5){animation-delay:.37s}
+  .js .hero-copy > *:nth-child(6){animation-delay:.45s}
+  .js .hero-art{animation:artin 1.1s .2s var(--ease) both}
+  .js .art-card img{animation:breathe 16s ease-in-out 1.8s infinite}
+  .js .hexbg{animation:hexdrift 46s linear infinite}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes artin{from{opacity:0;transform:translateY(28px) scale(.965)}to{opacity:1;transform:none}}
+  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+  @keyframes hexdrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-42px,-36px,0)}}
+}
+
+/* ---------- 对比 ---------- */
+.sec-alt{background:var(--panel);border-block:1px solid var(--line)}
+.cmp{margin-top:34px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.cmp table{width:100%;border-collapse:collapse;font-size:14px}
+.cmp thead th{background:var(--panel2);padding:15px 20px;text-align:left;font-size:13px;font-weight:500;color:var(--muted);letter-spacing:.04em;border-bottom:1px solid var(--line)}
+.cmp thead th.today{color:var(--muted);width:32%}
+.cmp thead th.mine{color:var(--gold-hi);background:linear-gradient(180deg,rgba(245,185,78,.1),transparent)}
+.cmp th.row{font-weight:400;color:var(--muted);font-size:13px;text-align:left;padding:15px 20px;width:20%;background:rgba(30,26,20,.5);border-bottom:1px solid var(--line-soft)}
+.cmp td{padding:15px 20px;border-bottom:1px solid var(--line-soft);color:var(--muted);vertical-align:top}
+.cmp td.mine{color:var(--text);background:rgba(245,185,78,.045);box-shadow:inset 1px 0 0 rgba(245,185,78,.18),inset -1px 0 0 rgba(245,185,78,.1)}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:none}
+.cmp .no{color:#8E6A63}
+.cmp .yes{color:var(--ok)}
+.cmp i{font-style:normal;font-family:Consolas,monospace;margin-right:7px;font-size:12px;opacity:.9}
+@media (max-width:760px){
+  .cmp{overflow-x:auto}
+  .cmp table{min-width:560px}
+}
+
+/* ---------- 功能 ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:36px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px;position:relative;transition:transform .3s var(--ease),border-color .3s,background .3s}
+.card:hover{transform:translateY(-3px);border-color:#3D362A;background:var(--panel2)}
+.card .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(245,185,78,.09);border:1px solid rgba(245,185,78,.22);color:var(--gold);margin-bottom:16px}
+.card .ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:15.5px;color:var(--gold-hi);margin-bottom:8px;letter-spacing:.02em}
+.card p{font-size:13.5px;color:var(--muted)}
+
+/* 截图 */
+.shot{margin-top:44px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);box-shadow:0 30px 60px -40px #000}
+.shot .bar{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.shot .bar i{width:9px;height:9px;border-radius:50%;background:#3A3428;display:block}
+.shot .bar i:nth-child(1){background:#5A4A2E}
+.shot .bar span{margin-left:8px;font-family:Consolas,monospace;font-size:11.5px;color:var(--muted);letter-spacing:.05em}
+.shot img{display:block;width:100%;height:auto}
+.shot:hover img{filter:saturate(1.06)}
+.shot img{transition:filter .4s}
+.cap{padding:12px 18px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);font-family:Consolas,monospace}
+
+/* ---------- 三步 ---------- */
+.steps{counter-reset:st;list-style:none;margin-top:38px;display:grid;gap:14px;max-width:820px}
+.steps li{counter-increment:st;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px 20px 68px;position:relative;transition:border-color .3s}
+.steps li:hover{border-color:#3D362A}
+.steps li::before{content:counter(st);position:absolute;left:20px;top:20px;width:32px;height:32px;border-radius:9px;background:var(--gold);color:#1B160C;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:Consolas,monospace;font-size:14px}
+.steps b{color:var(--gold-hi);font-weight:600}
+.steps .tip{display:block;font-size:12.5px;color:var(--muted);margin-top:7px;padding-left:0}
+.steps code{font-family:Consolas,monospace;font-size:12.5px;background:var(--panel2);border:1px solid var(--line);padding:1px 6px;border-radius:4px;color:var(--cool)}
+.dl-note{margin-top:22px;font-size:13px;color:var(--muted);font-family:Consolas,monospace}
+.dl-note a{color:var(--gold-deep);border-bottom:1px solid rgba(245,185,78,.28);transition:color .25s,border-color .25s}
+.dl-note a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi);text-decoration:none}
+
+/* ---------- FAQ ---------- */
+.faq-box{max-width:820px;margin-top:34px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;padding:0 22px;transition:border-color .3s,background .3s}
+details[open]{border-color:#3D362A;background:var(--panel2)}
+summary{cursor:pointer;padding:17px 0;font-weight:500;color:var(--text);list-style:none;display:flex;align-items:center;gap:12px;transition:color .2s}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-family:Consolas,monospace;color:var(--gold-deep);font-size:17px;transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg);color:var(--gold)}
+summary:hover{color:var(--gold-hi)}
+details p{padding:0 0 19px;font-size:13.8px;color:var(--muted);max-width:60em}
+details code{font-family:Consolas,monospace;font-size:12.5px;background:var(--bg);border:1px solid var(--line);padding:1px 7px;border-radius:4px;color:var(--cool)}
+
+/* ---------- 留言板 ---------- */
+.fb{display:grid;grid-template-columns:352px 1fr;gap:18px;margin-top:34px}
+.fb form{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.fb input,.fb textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:11px 13px;font:inherit;font-size:14px;margin-bottom:12px;transition:border-color .2s,background .2s}
+.fb input::placeholder,.fb textarea::placeholder{color:#6C6557}
+.fb input:focus,.fb textarea:focus{outline:none;border-color:var(--gold-deep);background:#221D16}
+.fb textarea{min-height:112px;resize:vertical}
+.fb .hint{font-size:12px;color:var(--muted);margin-bottom:14px;min-height:2.6em}
+.fb .count{float:right;font-family:Consolas,monospace;color:#6C6557}
+.fb button{width:100%;padding:12px;border-radius:10px;border:1px solid var(--gold);background:var(--gold);color:#1B160C;font-weight:600;font-size:14px;cursor:pointer;transition:background .2s,transform .2s}
+.fb button:hover:not(:disabled){background:var(--gold-hi)}
+.fb button:disabled{opacity:.55;cursor:wait;transform:none}
+.fb-msg{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:6px 22px;min-height:200px;max-height:430px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#3A3428 transparent}
+.msg-item{padding:15px 0;border-bottom:1px dashed var(--line);display:flow-root}
+.msg-item:last-child{border-bottom:none}
+.msg-item .av{float:left;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;margin:2px 12px 0 0;font-size:13px;font-weight:600;color:#20190E;background:var(--gold)}
+.msg-item .who{font-size:13px;color:var(--gold-hi);margin-bottom:3px}
+.msg-item .who time{color:#6C6557;font-size:11.5px;margin-left:9px;font-family:Consolas,monospace}
+.msg-item .what{font-size:13.8px;color:var(--text);white-space:pre-wrap;word-break:break-word}
+.fb-empty{padding:52px 0;text-align:center;font-size:13px;color:var(--muted)}
+.fb-note{margin-top:14px;font-size:12px;color:#6C6557}
+@media (max-width:880px){.fb{grid-template-columns:1fr}}
+
+/* ---------- 页脚 ---------- */
+footer{border-top:1px solid var(--line);padding:52px 0 40px;font-size:13px;color:var(--muted);background:var(--panel)}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer h4{font-size:12px;letter-spacing:.2em;color:var(--gold-deep);text-transform:uppercase;margin-bottom:12px;font-family:Consolas,monospace;font-weight:500}
+footer p{font-size:12.5px;line-height:1.9;color:#7E7768}
+footer ul{list-style:none;display:grid;gap:9px;font-size:13px}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--gold-hi);text-decoration:none}
+.foot-brand{display:flex;align-items:center;gap:10px;color:var(--text);font-size:14px;letter-spacing:.06em;margin-bottom:12px}
+.foot-brand svg{width:24px;height:24px}
+.copy{grid-column:1/-1;border-top:1px solid var(--line);margin-top:12px;padding-top:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;color:#6C6557}
+.copy a{color:var(--gold-deep);border-bottom:1px solid rgba(245,185,78,.25)}
+.copy a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi);text-decoration:none}
+@media (max-width:760px){footer .wrap{grid-template-columns:1fr}section{padding:66px 0}}
+
+/* ---------- 入场动画 ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .js .reveal.in{opacity:1;transform:none}
+}
+
+/* ---------- 动效增强 ---------- */
+.hexbg{inset:-48px;width:calc(100% + 96px);height:calc(100% + 96px)}
+.hero-spot{position:absolute;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;transition:opacity .6s var(--ease);background:radial-gradient(circle,rgba(245,185,78,.14),rgba(245,185,78,.05) 44%,transparent 66%);will-change:transform}
+@media (hover:hover) and (pointer:fine){.hero:hover .hero-spot{opacity:1}}
+.art-par{will-change:transform}
+.art-card{transition:transform .5s var(--ease),border-color .4s,box-shadow .5s}
+.hero-art:hover .art-card{transform:translateY(-4px);border-color:#4A4130;box-shadow:0 46px 90px -42px #000,inset 0 1px 0 rgba(255,217,138,.16)}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:-25%;left:-70%;width:45%;height:150%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);opacity:0;transition:left .7s var(--ease),opacity .25s}
+.btn:hover::after{left:135%;opacity:1}
+.nav-links a{transition:color .25s,transform .25s var(--ease)}
+.nav-links a:hover{transform:translateY(-1px)}
+.card .ic{transition:transform .45s var(--ease),background .3s,border-color .3s}
+.card:hover .ic{transform:translateY(-2px) rotate(-6deg) scale(1.07);background:rgba(245,185,78,.17);border-color:rgba(245,185,78,.45)}
+.steps li::before{transition:transform .35s var(--ease),box-shadow .35s}
+.steps li:hover::before{transform:rotate(-6deg) scale(1.08);box-shadow:0 8px 18px -8px rgba(245,185,78,.85)}
+.shot{transition:transform .45s var(--ease),box-shadow .45s}
+.shot:hover{transform:translateY(-4px);box-shadow:0 46px 80px -44px #000}
+details[open] p{animation:fadeup .4s var(--ease) backwards}
+@keyframes fadeup{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+@keyframes cardup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .js .cards.in .card{animation:cardup .7s var(--ease) backwards}
+  .js .cards.in .card:nth-child(1){animation-delay:.03s}
+  .js .cards.in .card:nth-child(2){animation-delay:.09s}
+  .js .cards.in .card:nth-child(3){animation-delay:.15s}
+  .js .cards.in .card:nth-child(4){animation-delay:.21s}
+  .js .cards.in .card:nth-child(5){animation-delay:.27s}
+  .js .cards.in .card:nth-child(6){animation-delay:.33s}
+  .js .cmp.in tbody tr{animation:cardup .6s var(--ease) backwards}
+  .js .cmp.in tbody tr:nth-child(1){animation-delay:.08s}
+  .js .cmp.in tbody tr:nth-child(2){animation-delay:.14s}
+  .js .cmp.in tbody tr:nth-child(3){animation-delay:.20s}
+  .js .cmp.in tbody tr:nth-child(4){animation-delay:.26s}
+  .js .cmp.in tbody tr:nth-child(5){animation-delay:.32s}
+}
+</style>
+
+<meta name="robots" content="index,follow">
+<style id="wm-clean">
+  #miaoda-html-comment, [data-miaoda-overlay], [id*="miaoda-comment"], [class*="miaoda-overlay"] {
+    display: none !important; visibility: hidden !important;
+    pointer-events: none !important; opacity: 0 !important;
+  }
+</style>
+<script>
+(function () {
+  function purge(root) {
+    try {
+      root.querySelectorAll && root.querySelectorAll('#miaoda-html-comment,[data-miaoda-overlay],[id*="miaoda-comment"]').forEach(function (n) { n.remove(); });
+    } catch (e) {}
+  }
+  purge(document);
+  var start = function () {
+    purge(document);
+    new MutationObserver(function () { purge(document); }).observe(document.documentElement, { childList: true, subtree: true });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+  else start();
+})();
+</script>
+</head>
+<body data-inspector-id="html:e1022149:13">
+
+<div class="progress" id="progress" aria-hidden="true" data-inspector-id="html:e1022149:14"></div>
+
+<nav class="nav" id="nav" data-inspector-id="html:e1022149:15">
+  <div class="wrap" data-inspector-id="html:e1022149:16">
+    <a class="brand" href="#top" data-inspector-id="html:e1022149:17">
+      <svg viewBox="0 0 96 96" aria-hidden="true" data-inspector-id="html:e1022149:18">
+        <polygon points="48,10 80,28 80,64 48,82 16,64 16,28" fill="none" stroke="#F5B94E" stroke-width="6" stroke-linejoin="round" data-inspector-id="html:e1022149:19"/>
+        <path d="M34 38 H62 M62 38 L55 31 M62 38 L55 45" stroke="#FFD98A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" data-inspector-id="html:e1022149:20"/>
+        <path d="M62 58 H34 M34 58 L41 51 M34 58 L41 65" stroke="#FFD98A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" data-inspector-id="html:e1022149:21"/>
+      </svg>
+      <b data-inspector-id="html:e1022149:22">星露谷存档转换器</b>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="展开菜单" aria-expanded="false" aria-controls="navLinks" data-inspector-id="html:e1022149:23">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" data-inspector-id="html:e1022149:24"><path d="M4 7h16M4 12h16M4 17h16" data-inspector-id="html:e1022149:25"/></svg>
+    </button>
+    <div class="nav-links" id="navLinks" data-inspector-id="html:e1022149:26">
+      <a href="#top" data-inspector-id="html:e1022149:27">首页</a>
+      <a href="#why" data-inspector-id="html:e1022149:28">为什么</a>
+      <a href="#features" data-inspector-id="html:e1022149:29">功能</a>
+      <a href="#how" data-inspector-id="html:e1022149:30">三步上手</a>
+      <a href="#board" data-inspector-id="html:e1022149:31">留言</a>
+      <a href="#faq" data-inspector-id="html:e1022149:32">常见问题</a>
+    </div>
+    <a class="btn" href="http://47.97.47.207:8080/" data-dl rel="noopener" target="_blank" data-inspector-id="html:e1022149:33">获取安装包</a>
+  </div>
+</nav>
+
+<header class="hero" id="top" data-inspector-id="html:e1022149:34">
+  <svg class="hexbg" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-inspector-id="html:e1022149:35">
+    <defs data-inspector-id="html:e1022149:36">
+      <pattern id="hx" width="42" height="36" patternUnits="userSpaceOnUse" data-inspector-id="html:e1022149:37">
+        <polygon points="21,2 40,12 40,24 21,34 2,24 2,12" fill="none" stroke="#F5B94E" stroke-width="0.6" data-inspector-id="html:e1022149:38"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#hx)" data-inspector-id="html:e1022149:39"/>
+  </svg>
+  <div class="hero-glow" aria-hidden="true" data-inspector-id="html:e1022149:40"></div>
+  <div class="hero-spot" id="spot" aria-hidden="true" data-inspector-id="html:e1022149:41"></div>
+  <div class="wrap" data-inspector-id="html:e1022149:42">
+    <div class="hero-copy" data-inspector-id="html:e1022149:43">
+      <div class="kicker" data-inspector-id="html:e1022149:44">Stardew Valley · Save Converter</div>
+      <h1 data-inspector-id="html:e1022149:45">把联机存档，<br data-inspector-id="html:e1022149:46">交还给<em data-inspector-id="html:e1022149:47">你自己</em></h1>
+      <p class="lede" data-inspector-id="html:e1022149:48">联机玩星露谷，进度都攥在房主手里？选一位帮工当主角，钱、背包、技能、关系整套跟人走，房子和家当原样留在原地。纯本地运行，原档只读。</p>
+      <div class="badges" data-inspector-id="html:e1022149:49">
+        <span class="badge" data-inspector-id="html:e1022149:50">原档只读</span>
+        <span class="badge" data-inspector-id="html:e1022149:51">纯本地运行</span>
+        <span class="badge" data-inspector-id="html:e1022149:52">自动备份旧档</span>
+      </div>
+      <div class="cta" data-inspector-id="html:e1022149:53">
+        <a class="btn" href="http://47.97.47.207:8080/" data-dl rel="noopener" target="_blank" data-inspector-id="html:e1022149:54">国内直连下载
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-inspector-id="html:e1022149:55"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19h14" data-inspector-id="html:e1022149:56"/></svg>
+        </a>
+        <a class="btn git" href="https://github.com/2648602408/stardew-save-converter/releases/download/v3.24/StardewSaveConverter-20261206.zip" data-dl rel="noopener" data-inspector-id="html:e1022149:57"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" data-inspector-id="html:e1022149:58"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" data-inspector-id="html:e1022149:59"/></svg>GitHub 下载</a>
+      </div>
+      <p class="cta-hint" data-inspector-id="html:e1022149:60">国内线走阿里云，点开在新页面下载（浏览器禁止 https 页面直接拉 http 文件，只能这样绕一下）。GitHub 那条点击即下，境内常需代理。</p>
+      <p class="ver-line" data-inspector-id="html:e1022149:61"><b data-inspector-id="html:e1022149:62">v3.24</b> · 348 KB · Windows 10/11 · 免费 · MIT</p>
+      <span id="dlcount" aria-live="polite" data-inspector-id="html:e1022149:63">下载计数加载中…</span>
+    </div>
+
+    <div class="hero-art" data-inspector-id="html:e1022149:64">
+      <div class="art-par" id="artPar" data-inspector-id="html:e1022149:65">
+        <div class="art-card" data-inspector-id="html:e1022149:66">
+          <div class="frame" data-inspector-id="html:e1022149:67">
+            <img src="hero-farm.jpg?v=2" alt="星露谷风格的农场插画：黄昏下的木屋、菜畦、温室与果树，远处是山与湖" width="1200" height="689" fetchpriority="high" data-inspector-id="html:e1022149:68">
+          </div>
+          <div class="art-cap" data-inspector-id="html:e1022149:69">
+            <span data-inspector-id="html:e1022149:70"><span class="dot" data-inspector-id="html:e1022149:71"></span>黄昏的农场 · 第 12 年</span>
+            <span class="who" data-inspector-id="html:e1022149:72">房主 <b data-inspector-id="html:e1022149:73">→</b> 你 当主角</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main data-inspector-id="html:e1022149:74">
+
+<section id="why" class="sec-alt" data-inspector-id="html:e1022149:75">
+  <div class="wrap" data-inspector-id="html:e1022149:76">
+    <div class="reveal" data-inspector-id="html:e1022149:77">
+      <div class="kicker" data-inspector-id="html:e1022149:78">Why</div>
+      <h2 data-inspector-id="html:e1022149:79">联机存档的老问题</h2>
+      <p class="lead" data-inspector-id="html:e1022149:80">一起种了几百小时的农场，存档却只属于房主。想自己接着玩，只能重新开荒。</p>
+    </div>
+    <div class="cmp reveal" data-inspector-id="html:e1022149:81">
+      <table data-inspector-id="html:e1022149:82">
+        <caption class="sr-only" data-inspector-id="html:e1022149:83">直接使用房主存档与转换后的存档对比</caption>
+        <thead data-inspector-id="html:e1022149:84">
+          <tr data-inspector-id="html:e1022149:85"><th scope="col" data-inspector-id="html:e1022149:86"><span class="sr-only" data-inspector-id="html:e1022149:87">对比项</span></th><th scope="col" class="today" data-inspector-id="html:e1022149:88">直接玩房主的档</th><th scope="col" class="mine" data-inspector-id="html:e1022149:89">用转换器之后</th></tr>
+        </thead>
+        <tbody data-inspector-id="html:e1022149:90">
+          <tr data-inspector-id="html:e1022149:91"><th scope="row" class="row" data-inspector-id="html:e1022149:92">存档归属</th><td data-inspector-id="html:e1022149:93"><i class="no" data-inspector-id="html:e1022149:94">✕</i>你是“帮工”，进度记在房主的档里</td><td class="mine" data-inspector-id="html:e1022149:95"><i class="yes" data-inspector-id="html:e1022149:96">✓</i>你成为主角，生成一份属于你的存档</td></tr>
+          <tr data-inspector-id="html:e1022149:97"><th scope="row" class="row" data-inspector-id="html:e1022149:98">钱 / 背包 / 技能</th><td data-inspector-id="html:e1022149:99"><i class="no" data-inspector-id="html:e1022149:100">✕</i>都绑在原主角身上，带不走</td><td class="mine" data-inspector-id="html:e1022149:101"><i class="yes" data-inspector-id="html:e1022149:102">✓</i>整套跟着你走，一分不少</td></tr>
+          <tr data-inspector-id="html:e1022149:103"><th scope="row" class="row" data-inspector-id="html:e1022149:104">农舍与家当</th><td data-inspector-id="html:e1022149:105"><i class="no" data-inspector-id="html:e1022149:106">✕</i>属于房主</td><td class="mine" data-inspector-id="html:e1022149:107"><i class="yes" data-inspector-id="html:e1022149:108">✓</i>房屋等级、家具、箱子里的一切原样保留</td></tr>
+          <tr data-inspector-id="html:e1022149:109"><th scope="row" class="row" data-inspector-id="html:e1022149:110">房主不在线</th><td data-inspector-id="html:e1022149:111"><i class="no" data-inspector-id="html:e1022149:112">✕</i>开不了房，就进不去</td><td class="mine" data-inspector-id="html:e1022149:113"><i class="yes" data-inspector-id="html:e1022149:114">✓</i>单人直接载入，想玩就玩</td></tr>
+          <tr data-inspector-id="html:e1022149:115"><th scope="row" class="row" data-inspector-id="html:e1022149:116">改坏原档的风险</th><td data-inspector-id="html:e1022149:117">—</td><td class="mine" data-inspector-id="html:e1022149:118"><i class="yes" data-inspector-id="html:e1022149:119">✓</i>原档只读，输出新档，旧转换档自动改名备份</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="features" data-inspector-id="html:e1022149:120">
+  <div class="wrap" data-inspector-id="html:e1022149:121">
+    <div class="reveal" data-inspector-id="html:e1022149:122">
+      <div class="kicker" data-inspector-id="html:e1022149:123">Features</div>
+      <h2 data-inspector-id="html:e1022149:124">它做什么</h2>
+      <p class="lead" data-inspector-id="html:e1022149:125">一个不到 10 MB 的 Windows 小工具，顺手把联机存档里那些麻烦事一起处理掉。</p>
+    </div>
+    <div class="cards reveal" data-inspector-id="html:e1022149:126">
+      <div class="card" data-inspector-id="html:e1022149:127">
+        <div class="ic" data-inspector-id="html:e1022149:128"><svg viewBox="0 0 24 24" aria-hidden="true" data-inspector-id="html:e1022149:129"><path d="M4 7h9m0 0-3-3m3 3-3 3" data-inspector-id="html:e1022149:130"/><path d="M20 17h-9m0 0 3-3m-3 3 3 3" data-inspector-id="html:e1022149:131"/></svg></div>
+        <h3 data-inspector-id="html:e1022149:132">存档转换</h3>
+        <p data-inspector-id="html:e1022149:133">选一位帮工当新主角：金钱、背包、技能、人际关系全套带走；原主角降回帮工，住所与房屋等级原样保留。</p>
+      </div>
+      <div class="card" data-inspector-id="html:e1022149:134">
+        <div class="ic" data-inspector-id="html:e1022149:135"><svg viewBox="0 0 24 24" aria-hidden="true" data-inspector-id="html:e1022149:136"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H19v13H6.5A2.5 2.5 0 0 0 4 19.5z" data-inspector-id="html:e1022149:137"/><path d="M8 8h7M8 11.5h5" data-inspector-id="html:e1022149:138"/></svg></div>
+        <h3 data-inspector-id="html:e1022149:139">MOD 管理</h3>
+        <p data-inspector-id="html:e1022149:140">扫描 Mods 目录，一键启用 / 禁用 / 卸载（只改文件夹名，随时可逆），展示作者、版本与简介。</p>
+      </div>
+      <div class="card" data-inspector-id="html:e1022149:141">
+        <div class="ic" data-inspector-id="html:e1022149:142"><svg viewBox="0 0 24 24" aria-hidden="true" data-inspector-id="html:e1022149:143"><path d="M20 12a8 8 0 1 1-2.3-5.6" data-inspector-id="html:e1022149:144"/><path d="M20 4v4h-4" data-inspector-id="html:e1022149:145"/></svg></div>
+        <h3 data-inspector-id="html:e1022149:146">更新检查</h3>
+        <p data-inspector-id="html:e1022149:147">走 SMAPI 官方接口批量查更新，列表里直接标出可升级的版本号和 Nexus 页面。</p>
+      </div>
+      <div class="card" data-inspector-id="html:e1022149:148">
+        <div class="ic" data-inspector-id="html:e1022149:149"><svg viewBox="0 0 24 24" aria-hidden="true" data-inspector-id="html:e1022149:150"><path d="M4 6h9M4 6l3-3M4 6l3 3" data-inspector-id="html:e1022149:151"/><path d="M20 18h-9m0 0 3-3m-3 3 3 3" data-inspector-id="html:e1022149:152"/><path d="M17 8h3v3" data-inspector-id="html:e1022149:153"/></svg></div>
+        <h3 data-inspector-id="html:e1022149:154">简介自动翻译</h3>
+        <p data-inspector-id="html:e1022149:155">英文 mod 简介自动翻成中文：接了 AI 模型走模型，没接走免费机翻，结果缓存在本地。</p>
+      </div>
+      <div class="card" data-inspector-id="html:e1022149:156">
+        <div class="ic" data-inspector-id="html:e1022149:157"><svg viewBox="0 0 24 24" aria-hidden="true" data-inspector-id="html:e1022149:158"><path d="M12 15V4m0 0L8 8m4-4 4 4" data-inspector-id="html:e1022149:159"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" data-inspector-id="html:e1022149:160"/></svg></div>
+        <h3 data-inspector-id="html:e1022149:161">导入新存档</h3>
+        <p data-inspector-id="html:e1022149:162">房主又推进度了？把他的新档丢进来，转成你当主角的版本并覆盖本地旧转换档——旧档先自动改名备份。</p>
+      </div>
+      <div class="card" data-inspector-id="html:e1022149:163">
+        <div class="ic" data-inspector-id="html:e1022149:164"><svg viewBox="0 0 24 24" aria-hidden="true" data-inspector-id="html:e1022149:165"><circle cx="12" cy="12" r="8.5" data-inspector-id="html:e1022149:166"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.3 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.3-3.6-8.5S9.6 5.9 12 3.5z" data-inspector-id="html:e1022149:167"/></svg></div>
+        <h3 data-inspector-id="html:e1022149:168">攻略与浏览器</h3>
+        <p data-inspector-id="html:e1022149:169">常用中文 Wiki 入口一站直达，内嵌 WebView2 浏览器登录 Nexus，深色主题全套适配。</p>
+      </div>
+    </div>
+    <figure class="shot reveal" data-inspector-id="html:e1022149:170">
+      <div class="bar" data-inspector-id="html:e1022149:171"><i data-inspector-id="html:e1022149:172"></i><i data-inspector-id="html:e1022149:173"></i><i data-inspector-id="html:e1022149:174"></i><span data-inspector-id="html:e1022149:175">星露谷存档转换器 · 首页</span></div>
+      <img src="hero-app.png?v=2" alt="星露谷存档转换器主界面：左侧导航栏，欢迎页有转换存档与导入新存档两张卡片，右上角是像素风农场插画" loading="lazy" decoding="async" width="1920" height="1114" data-inspector-id="html:e1022149:176">
+      <figcaption class="cap" data-inspector-id="html:e1022149:177">主界面 · 1280×720 设计，150% 缩放下原生渲染，字字锐利</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="how" class="sec-alt" data-inspector-id="html:e1022149:178">
+  <div class="wrap" data-inspector-id="html:e1022149:179">
+    <div class="reveal" data-inspector-id="html:e1022149:180">
+      <div class="kicker" data-inspector-id="html:e1022149:181">Get started</div>
+      <h2 data-inspector-id="html:e1022149:182">三步上手</h2>
+      <p class="lead" data-inspector-id="html:e1022149:183">不用装运行库，不用注册账号。解压、跑一下、开游戏。</p>
+    </div>
+    <ol class="steps reveal" data-inspector-id="html:e1022149:184">
+      <li data-inspector-id="html:e1022149:185"><b data-inspector-id="html:e1022149:186">解压</b>：把下载的 zip 解压到任意位置。<span class="tip" data-inspector-id="html:e1022149:187">推荐用 7-Zip / WinRAR 解压，网络锁定标记不会跟着传播。</span></li>
+      <li data-inspector-id="html:e1022149:188"><b data-inspector-id="html:e1022149:189">双击「先运行我-解除锁定.bat」</b>：去掉 Windows 给下载文件打的网络标记，SmartScreen 警告从此不再出现。<span class="tip" data-inspector-id="html:e1022149:190">会先弹一次轻量的“打开文件 - 安全警告”，点「运行」即可；弹一次就记住。</span></li>
+      <li data-inspector-id="html:e1022149:191"><b data-inspector-id="html:e1022149:192">双击 <code data-inspector-id="html:e1022149:193">星露谷存档转换器.exe</code></b>：UAC 弹窗点「是」——程序需要管理员权限写入游戏目录（启停 mod、转换存档）。<span class="tip" data-inspector-id="html:e1022149:194">注意：管理员模式下 Windows 禁止往窗口拖文件，导入 zip 请用界面里的按钮。</span></li>
+    </ol>
+    <p class="dl-note reveal" data-inspector-id="html:e1022149:195">安装包 <a href="http://47.97.47.207:8080/" data-dl rel="noopener" target="_blank" data-inspector-id="html:e1022149:196">StardewSaveConverter-20261206.zip · 348 KB ↗</a>　|　国内下载页，不走代理　|　<a href="https://github.com/2648602408/stardew-save-converter/releases" target="_blank" rel="noopener" data-inspector-id="html:e1022149:197">GitHub 备份 ↗</a></p>
+  </div>
+</section>
+
+  <section id="board" data-inspector-id="html:e1022149:198">
+    <div class="wrap" data-inspector-id="html:e1022149:199">
+      <div class="reveal" data-inspector-id="html:e1022149:200">
+        <div class="kicker" data-inspector-id="html:e1022149:201">Feedback</div>
+        <h2 data-inspector-id="html:e1022149:202">反馈与建议</h2>
+        <p class="lead" data-inspector-id="html:e1022149:203">用得怎么样、想要什么功能、遇到什么 bug —— 到 GitHub 提一条，作者都能看到。</p>
+      </div>
+      <div class="fb-links reveal" style="margin-top:30px;display:flex;gap:14px;flex-wrap:wrap">
+        <a class="btn git" href="https://github.com/2648602408/stardew-save-converter/issues/new" target="_blank" rel="noopener">提一条 Issue ↗</a>
+        <a class="btn" href="https://github.com/2648602408/stardew-save-converter/issues" target="_blank" rel="noopener">看看别人提过什么 ↗</a>
+      </div>
+      <p class="fb-note" style="margin-top:18px">原来的留言板依赖豆包的云端存储，那个服务已经停用了，所以换成 GitHub 入口。浏览不用账号，发言要登录 GitHub。</p>
+    </div>
+  </section>
+
+<section id="faq" class="sec-alt" data-inspector-id="html:e1022149:214">
+  <div class="wrap" data-inspector-id="html:e1022149:215">
+    <div class="reveal" data-inspector-id="html:e1022149:216">
+      <div class="kicker" data-inspector-id="html:e1022149:217">FAQ</div>
+      <h2 data-inspector-id="html:e1022149:218">常见问题</h2>
+    </div>
+    <div class="faq-box reveal" data-inspector-id="html:e1022149:219">
+      <details data-inspector-id="html:e1022149:220"><summary data-inspector-id="html:e1022149:221">会弄坏我的存档吗？</summary><p data-inspector-id="html:e1022149:222">原档只读：转换过程不写入房主的原始存档，输出的是一份新存档，且每次转换前旧转换档会先改名备份。和备份放在一起，随时可以退回。</p></details>
+      <details data-inspector-id="html:e1022149:223"><summary data-inspector-id="html:e1022149:224">为什么每次启动都弹 UAC？</summary><p data-inspector-id="html:e1022149:225">程序需要写入游戏目录（启停 mod、输出转换档），普通权限会被安全软件拦截，所以默认请求管理员权限。UAC 的「是 / 否」就是这一步的确认。</p></details>
+      <details data-inspector-id="html:e1022149:226"><summary data-inspector-id="html:e1022149:227">为什么会弹“Windows 已保护你的电脑”？</summary><p data-inspector-id="html:e1022149:228">这是 SmartScreen 在拦“没有全球信誉记录”的无签名程序——本地编译的 exe 天然没有下载量，属于误伤。跑一次包里的解锁脚本，或点「更多信息 → 仍要运行」即可；它只针对带网络标记的那一份文件。</p></details>
+      <details data-inspector-id="html:e1022149:229"><summary data-inspector-id="html:e1022149:230">联机的对方也需要装吗？</summary><p data-inspector-id="html:e1022149:231">不需要。转换只发生在你本地：你拿房主的存档文件转出“你当主角”的版本，之后正常开游戏载入即可。</p></details>
+      <details data-inspector-id="html:e1022149:232"><summary data-inspector-id="html:e1022149:233">数据会上传吗？</summary><p data-inspector-id="html:e1022149:234">不会。存档转换完全离线；只有两个可联网功能——mod 更新检查（SMAPI 官方接口）和简介翻译（你的模型或免费机翻），都只发 mod 名称与简介文本，不发任何存档内容。</p></details>
+      <details data-inspector-id="html:e1022149:235"><summary data-inspector-id="html:e1022149:236">支持哪些系统？</summary><p data-inspector-id="html:e1022149:237">Windows 10 / 11，.NET Framework 4.8（系统自带）。需要游戏目录里能找到 <code data-inspector-id="html:e1022149:238">Stardew Valley.exe</code>；装了 SMAPI 体验更完整。</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer data-inspector-id="html:e1022149:239">
+  <div class="wrap" data-inspector-id="html:e1022149:240">
+    <div data-inspector-id="html:e1022149:241">
+      <div class="foot-brand" data-inspector-id="html:e1022149:242">
+        <svg viewBox="0 0 96 96" aria-hidden="true" data-inspector-id="html:e1022149:243">
+          <polygon points="48,10 80,28 80,64 48,82 16,64 16,28" fill="none" stroke="#F5B94E" stroke-width="6" stroke-linejoin="round" data-inspector-id="html:e1022149:244"/>
+          <path d="M34 38 H62 M62 38 L55 31 M62 38 L55 45" stroke="#FFD98A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" data-inspector-id="html:e1022149:245"/>
+          <path d="M62 58 H34 M34 58 L41 51 M34 58 L41 65" stroke="#FFD98A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" data-inspector-id="html:e1022149:246"/>
+        </svg>
+        星露谷存档转换器
+      </div>
+      <p data-inspector-id="html:e1022149:247">把联机存档交还给每一位帮工。<br data-inspector-id="html:e1022149:248">免费、无广告、纯本地运行。</p>
+    </div>
+    <div data-inspector-id="html:e1022149:249">
+      <h4 data-inspector-id="html:e1022149:250">页面</h4>
+      <ul data-inspector-id="html:e1022149:251">
+        <li data-inspector-id="html:e1022149:252"><a href="#why" data-inspector-id="html:e1022149:253">为什么需要它</a></li>
+        <li data-inspector-id="html:e1022149:254"><a href="#features" data-inspector-id="html:e1022149:255">功能一览</a></li>
+        <li data-inspector-id="html:e1022149:256"><a href="#how" data-inspector-id="html:e1022149:257">三步上手</a></li>
+        <li data-inspector-id="html:e1022149:258"><a href="#faq" data-inspector-id="html:e1022149:259">常见问题</a></li>
+        <li data-inspector-id="html:e1022149:260"><a href="#board" data-inspector-id="html:e1022149:261">留言板</a></li>
+      </ul>
+    </div>
+    <div data-inspector-id="html:e1022149:262">
+      <h4 data-inspector-id="html:e1022149:263">关于</h4>
+      <ul data-inspector-id="html:e1022149:264">
+        <li data-inspector-id="html:e1022149:265">版本 v3.24</li>
+        <li data-inspector-id="html:e1022149:266"><a href="https://github.com/2648602408/stardew-save-converter" target="_blank" rel="noopener" data-inspector-id="html:e1022149:267">MIT 协议开源 ↗</a></li>
+        <li data-inspector-id="html:e1022149:268">Windows 10 / 11</li>
+      </ul>
+    </div>
+    <div class="copy" data-inspector-id="html:e1022149:269">
+      <span data-inspector-id="html:e1022149:270">© 2026 CCY · 源码托管于 <a href="https://github.com/2648602408/stardew-save-converter" target="_blank" rel="noopener" data-inspector-id="html:e1022149:271">GitHub</a></span>
+      <span data-inspector-id="html:e1022149:272">与 Mojang / ConcernedApe 无关联，星露谷物语为其各自所有者的商标。</span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- 导航 ---------- */
+  var nav = document.getElementById('nav');
+  var bar = document.getElementById('progress');
+  var links = [].slice.call(document.querySelectorAll('.nav-links a'));
+  var targets = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var ticking = false;
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var spot = document.getElementById('spot');
+  var heroEl = document.querySelector('.hero');
+  var artPar = document.getElementById('artPar');
+
+  function onScroll(){
+    var y = window.scrollY || document.documentElement.scrollTop;
+    if(nav) nav.classList.toggle('solid', y > 12);
+    if(bar){
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + '%';
+    }
+    var cur = -1;
+    targets.forEach(function(t, i){
+      if(t && t.getBoundingClientRect().top <= 140) cur = i;
+    });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === cur); });
+    if(artPar && !reduce && y < window.innerHeight * 1.3){
+      artPar.style.transform = 'translate3d(0,' + (y * 0.045).toFixed(2) + 'px,0)';
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking = true; window.requestAnimationFrame(onScroll); }
+  }, {passive:true});
+  onScroll();
+
+  /* 首屏光斑跟随 */
+  if(spot && heroEl && fine && !reduce){
+    heroEl.addEventListener('pointermove', function(e){
+      var r = heroEl.getBoundingClientRect();
+      spot.style.transform = 'translate3d(' + (e.clientX - r.left) + 'px,' + (e.clientY - r.top) + 'px,0)';
+    }, {passive:true});
+  }
+
+  var menuBtn = document.getElementById('menuBtn');
+  var navLinks = document.getElementById('navLinks');
+  if(menuBtn && navLinks){
+    menuBtn.addEventListener('click', function(){
+      var open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    navLinks.addEventListener('click', function(e){
+      if(e.target.tagName === 'A'){
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  /* ---------- 滚动入场 ---------- */
+  var reveals = [].slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- 云服务：原 WorkBuddy 后端已停用，相关功能改为静态 / GitHub ---------- */
+
+  function esc(t){ var d=document.createElement('div'); d.textContent=t==null?'':String(t); return d.innerHTML; }
+  function fmtTime(iso){
+    try{ var d=new Date(iso); return (d.getMonth()+1)+'月'+d.getDate()+'日 ' + String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+    catch(e){ return ''; }
+  }
+  function initial(name){
+    var s = (name && name.trim()) ? name.trim() : '农';
+    return s.slice(0,1).toUpperCase();
+  }
+
+  /* ---------- 下载计数：原云端接口不可用，改为静态说明 ---------- */
+  var dlEl = document.getElementById('dlcount');
+  var dls = [].slice.call(document.querySelectorAll('[data-dl]'));
+  if(dlEl){ dlEl.textContent = '安装包 348 KB · 免登录直接下载'; }
+
+  /* ---------- 留言板已下线：改为 GitHub Issues 入口 ---------- */
+})();
+</script>
+</body>
+</html>
